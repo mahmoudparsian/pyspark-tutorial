@@ -118,8 +118,6 @@ SparkSession available as 'spark'.
 >>> # v : denotes the value component of (key, value) pair.
 >>>
 >>>
->>> # apply a filter and keep (key, value) pairs 
->>> # if and only if value id greter than 100
 >>>
 >>> # understand tuple of 2 elements as (key, value) pair:
 >>> x = ("K", 2345)
@@ -130,7 +128,7 @@ SparkSession available as 'spark'.
 >>>
 >>>
 >>> # apply a filter to rdd_44 and keep (key, value) 
->>> # pairs if and only if value is greter than 100
+>>> # pairs if and only if value is greater than 100
 >>> # x denotes a single element of source RDD (rdd_44)
 >>> rdd5 = rdd_44.filter(lambda x: x[1] > 100)
 >>> rdd5.collect()

@@ -10,7 +10,7 @@
 First make sure that you have started the Spark cluster. 
 To start Spark, you execute the following. Note, if you 
 are going to run PySpark shell in your laptop/macbook, 
-then you do not need to start any clauter -- your 
+then you do not need to start any cluster -- your 
 laptop/macbook as a cluster of a single node:
 
     export SPARK_HOME=<installed-directory-for-spark>

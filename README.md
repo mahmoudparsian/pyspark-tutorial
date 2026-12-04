@@ -16,7 +16,7 @@
 
 * **PySpark Batch Mode**: you may use `$SPARK_HOME/bin/spark-submit` 
   command for running PySpark programs (may be used for 
-  testing and production environemtns)
+  testing and production environments)
 
 ------
 
@@ -31,7 +31,7 @@
 # PySpark Examples and Tutorials
 
 * [PySpark Examples: RDDs](./tutorial/pyspark-examples/rdds/)
-* [PySpark Examples: DataFramess](./tutorial/pyspark-examples/dataframes/)
+* [PySpark Examples: DataFrames](./tutorial/pyspark-examples/dataframes/)
 * [DNA Base Counting](./tutorial/dna-basecount/README.md)
 * [Classic Word Count](./tutorial/wordcount)
 * [Find Frequency of Bigrams](./tutorial/bigrams)
