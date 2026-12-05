@@ -16,7 +16,7 @@
 
 * **PySpark Batch Mode**: you may use `$SPARK_HOME/bin/spark-submit` 
   command for running PySpark programs (may be used for 
-  testing and production environemtns)
+  testing and production environments)
 
 ------
 
@@ -31,7 +31,7 @@
 # PySpark Examples and Tutorials
 
 * [PySpark Examples: RDDs](./tutorial/pyspark-examples/rdds/)
-* [PySpark Examples: DataFramess](./tutorial/pyspark-examples/dataframes/)
+* [PySpark Examples: DataFrames](./tutorial/pyspark-examples/dataframes/)
 * [DNA Base Counting](./tutorial/dna-basecount/README.md)
 * [Classic Word Count](./tutorial/wordcount)
 * [Find Frequency of Bigrams](./tutorial/bigrams)
@@ -75,8 +75,8 @@
 * [Getting started with PySpark - Part 2](http://www.mccarroll.net/blog/pyspark2/index.html)
 * [A really really fast introduction to PySpark](http://www.slideshare.net/hkarau/a-really-really-fast-introduction-to-py-spark-lightning-fast-cluster-computing-with-python-1)
 * [PySpark](http://www.slideshare.net/thegiivee/pysaprk?qid=81cf1b31-8b19-4570-89a5-21d03cad6ecd&v=default&b=&from_search=9)
-* [Basic Big Data Manipulation with PySpark](http://bigdatasciencebootcamp.com/posts/Part_3/basic_big_data.html)
-* [Working in Pyspark: Basics of Working with Data and RDDs](http://www.learnbymarketing.com/618/pyspark-rdd-basics-examples/)
+* [Basic Big Data Manipulation with PySpark](https://web.archive.org/web/20160325152510/http://bigdatasciencebootcamp.com/posts/Part_3/basic_big_data.html)
+* [Working in Pyspark: Basics of Working with Data and RDDs](https://web.archive.org/web/20190311002437/http://www.mccarroll.net/blog/pyspark2/index.html)
 
 -------
 
