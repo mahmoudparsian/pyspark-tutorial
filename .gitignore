@@ -1,0 +1,18 @@
+# local, not part of the tutorial
+zdocs/
+
+# web site build (tools/prepare_site.py, mkdocs build)
+build/
+
+# Python / Spark
+__pycache__/
+*.pyc
+.venv/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

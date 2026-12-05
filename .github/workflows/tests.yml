@@ -1,0 +1,35 @@
+# Run every tutorial program on Spark 4.3.0 and check that the code and
+# output shown in the pages are up to date (tools/sync_outputs.py).
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { java: "17", python: "3.11" }
+          - { java: "21", python: "3.13" }
+    name: Spark 4.3.0 / Java ${{ matrix.java }} / Python ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run all programs and compare with the pages
+        run: python tools/sync_outputs.py --check
+      - name: Show what changed (on failure)
+        if: failure()
+        run: python tools/sync_outputs.py && git diff
