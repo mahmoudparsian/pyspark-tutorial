@@ -1,7 +1,7 @@
 Some Notes on Spark's combineByKey()
 ====================================
 
-Spark's ````combineByKey()```` is invked like this:
+Spark's ````combineByKey()```` is invoked like this:
 
 ````
 rdd2 = rdd.combineByKey(createCombiner, mergeValue, mergeCombiners) 
@@ -73,9 +73,9 @@ as a dictionary.
 
 ````
 data = [
-        (A, 2.), (A, 4.), (A, 9.), 
-        (B, 10.), (B, 20.), 
-        (Z, 3.), (Z, 5.), (Z, 8.), (Z, 12.) 
+        ("A", 2.), ("A", 4.), ("A", 9.), 
+        ("B", 10.), ("B", 20.), 
+        ("Z", 3.), ("Z", 5.), ("Z", 8.), ("Z", 12.) 
        ]
 
 rdd = sc.parallelize( data )
@@ -85,16 +85,16 @@ sumCount = rdd.combineByKey(lambda value: (value, 1),
                             lambda x, y: (x[0] + y[0], x[1] + y[1])
                            )
 
-averageByKey = sumCount.map(lambda (key, (totalSum, count)): (key, totalSum / count))
+averageByKey = sumCount.mapValues(lambda c: c[0] / c[1])   # c = (totalSum, count)
 
 averageByKey.collectAsMap()
 
 Result:
 
 {
-  A: 5.0, 
-  B: 15.0
-  Z: 7.0
+  'A': 5.0, 
+  'B': 15.0,
+  'Z': 7.0
 }
 ````
 
@@ -118,7 +118,7 @@ be used as the very first aggregation step for each key. The argument of
 this function corresponds to the value in a key-value pair. If we want to 
 compute the sum and count using combineByKey, then we can create this 
 "combiner" to be a tuple in the form of (sum, count). Note that (sum, count)
-is the combine data structure ````C```` (in tha API). The very first 
+is the combine data structure ````C```` (in the API). The very first 
 step in this aggregation is then (value, 1), where value is the first 
 RDD value that combineByKey comes across and 1 initializes the count.
 
@@ -146,14 +146,14 @@ we need to do is add the first and last elements together.
 Compute the Average
 -------------------
 ````
-averageByKey = 
-  sumCount.map(lambda (key, (totalSum, count)): (key, totalSum / count))
+averageByKey = sumCount.mapValues(lambda c: c[0] / c[1])
 ````
 
 Ultimately the goal is to compute the average-by-key. The result from 
 combineByKey is an RDD with elements in the form (label, (totalSum, count)), 
-so the average-by-key can easily be obtained by using the map method, 
-mapping (totalSum, count) to totalSum / count.
+so the average-by-key can easily be obtained by using the mapValues method, 
+mapping (totalSum, count) to totalSum / count. (Python 3 does not allow tuple
+parameters such as `lambda (key, (totalSum, count)): ...`.)
 We should not use ````sum```` as variable name in the PySpark code because it is a 
 built-in function in Python.
 

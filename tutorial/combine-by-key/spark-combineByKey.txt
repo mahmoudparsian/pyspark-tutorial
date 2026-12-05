@@ -56,10 +56,9 @@ sumCount = data.combineByKey(lambda value: (value, 1),
                              lambda x, value: (x[0] + value, x[1] + 1),
                              lambda x, y: (x[0] + y[0], x[1] + y[1]))
 
-averageByKey = 
- sumCount.map(lambda (label, (value_sum, count)): (label, value_sum / count))
+averageByKey = sumCount.mapValues(lambda c: c[0] / c[1])   # c = (value_sum, count)
 
-print averageByKey.collectAsMap()
+print(averageByKey.collectAsMap())
 Result:
 
 {0: 3.0, 1: 10.0}
@@ -104,12 +103,10 @@ we need to do is add the first and last elements together.
 
 Compute the Average
 
-averageByKey = 
-  sumCount.map(lambda (label, (value_sum, count)): 
-               (label, value_sum / count))
+averageByKey = sumCount.mapValues(lambda c: c[0] / c[1])   # c = (value_sum, count)
 Ultimately the goal is to compute the average-by-key. The result from 
 combineByKey is an RDD with elements in the form (label, (sum, count)), 
-so the average-by-key can easily be obtained by using the map method, 
+so the average-by-key can easily be obtained by using the mapValues method, 
 mapping (sum, count) to sum / count.
 
 Note: I do not use sum as variable name in the code because it is a 

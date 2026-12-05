@@ -1,24 +1,36 @@
-How to Minimize the Verbosity of Spark
-======================================
-* Step-1: create a log4j.properties file
-````
-cp $SPARK_HOME/conf/log4j.properties.template $SPARK_HOME/conf/log4j.properties
-````
-* Step-2: Edit $SPARK_HOME/conf/log4j.properties file: replace "INFO" with "WARN"
+# How to Minimize the Verbosity of Spark
 
-* Now your file should look like:
-````
-cat $SPARK_HOME/conf/log4j.properties
-# Set everything to be logged to the console
-log4j.rootCategory=WARN, console
-log4j.appender.console=org.apache.log4j.ConsoleAppender
-log4j.appender.console.target=System.err
-log4j.appender.console.layout=org.apache.log4j.PatternLayout
-log4j.appender.console.layout.ConversionPattern=%d{yy/MM/dd HH:mm:ss} %p %c{1}: %m%n
+Spark logs a lot of `INFO` and `WARN` messages. There are three ways to
+see fewer of them.
 
-# Settings to quiet third party logs that are too verbose
-log4j.logger.org.eclipse.jetty=WARN
-log4j.logger.org.eclipse.jetty.util.component.AbstractLifeCycle=ERROR
-log4j.logger.org.apache.spark.repl.SparkIMain$exprTyper=WARN
-log4j.logger.org.apache.spark.repl.SparkILoop$SparkILoopInterpreter=WARN
-````
+## 1. In the shell or in a program (easiest)
+
+```python
+spark.sparkContext.setLogLevel("ERROR")   # or "WARN"
+```
+
+## 2. For one `spark-submit` run
+
+```bash
+spark-submit --conf "spark.log.level=ERROR" my_program.py
+```
+
+## 3. For every run: edit `log4j2.properties`
+
+Spark 3.3 and later use **Log4j 2**, so the file is `log4j2.properties`
+(the old `log4j.properties` is ignored).
+
+* Step 1: create the file from the template
+
+  ```bash
+  cp $SPARK_HOME/conf/log4j2.properties.template $SPARK_HOME/conf/log4j2.properties
+  ```
+
+* Step 2: in `$SPARK_HOME/conf/log4j2.properties`, change the root
+  logger level from `info` to `warn` (or `error`):
+
+  ```properties
+  # Set everything to be logged to the console
+  rootLogger.level = warn
+  rootLogger.appenderRef.stdout.ref = console
+  ```

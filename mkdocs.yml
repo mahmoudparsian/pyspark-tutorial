@@ -1,0 +1,99 @@
+site_name: PySpark Tutorial
+site_description: Basic distributed algorithms with PySpark, by example -- tested on Spark 4.3.0
+site_author: Mahmoud Parsian
+site_url: https://mahmoudparsian.github.io/pyspark-tutorial/
+repo_url: https://github.com/mahmoudparsian/pyspark-tutorial
+repo_name: mahmoudparsian/pyspark-tutorial
+edit_uri: edit/master/
+copyright: Copyright &copy; Mahmoud Parsian &mdash; Apache License 2.0
+
+# the pages live in the repository; tools/prepare_site.py copies them here
+docs_dir: build/docs
+site_dir: build/site
+
+theme:
+  name: material
+  icon:
+    logo: material/fire
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+validation:
+  omitted_files: ignore
+  absolute_links: ignore
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: README.md
+  - Getting Started:
+      - Basics of PySpark: howto/README.md
+      - Download, Install, Run: howto/download_install_run_spark.md
+      - Minimize Verbosity: howto/minimize_verbosity.md
+      - SparkSession start/stop: tutorial/spark-session/README.md
+  - RDD Basics:
+      - Basic Mapping: tutorial/basic-map/README.md
+      - Filtering: tutorial/basic-filter/README.md
+      - Adding All Elements: tutorial/basic-sum/README.md
+      - Multiplying All Elements: tutorial/basic-multiply/README.md
+      - Finding the Average: tutorial/basic-average/README.md
+      - Union: tutorial/basic-union/README.md
+      - Cartesian Product: tutorial/cartesian/README.md
+      - Splitting Strings: tutorial/split-function/README.md
+      - mapPartitions(): tutorial/map-partitions/README.md
+  - Key-Value Pairs:
+      - Join: tutorial/basic-join/README.md
+      - Sorting: tutorial/basic-sort/README.md
+      - Adding Indices: tutorial/add-indices/README.md
+      - Top-N: tutorial/top-N/README.md
+      - combineByKey(): tutorial/combine-by-key/README.md
+      - combineByKey() Notes: tutorial/combine-by-key/spark-combineByKey.md
+  - Algorithms:
+      - Word Count: tutorial/wordcount/README.md
+      - Bigrams: tutorial/bigrams/README.md
+      - DNA Base Counting: tutorial/dna-basecount/README.md
+  - DataFrames & SQL:
+      - DataFrame Basics: tutorial/dataframes/README.md
+      - Ranking Functions: tutorial/ranking/README.md
+      - UDF with MapType: tutorial/pyspark-udf/README.md
+      - Structured Streaming & Kafka: tutorial/structured-streaming/README.md
+  - Class Sessions:
+      - RDD Sessions: tutorial/pyspark-examples/rdds/README.md
+      - DataFrame Sessions: tutorial/pyspark-examples/dataframes/README.md
+      - More DataFrame Tutorials: tutorial/pyspark-examples/dataframes/dataframe-examples.md
+  - Sample Data: data/README.md

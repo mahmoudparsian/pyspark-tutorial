@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 #--------------------
 # DataFrame Tutorial:
 #--------------------
@@ -149,7 +153,7 @@ root
 | fuzzy|  1|female|     4|
 +------+---+------+------+
 
->>> cats.registerTempTable('cats_table')
+>>> cats.createOrReplaceTempView('cats_table')
 >>> spark.sql("select * from cats_table").show()
 +------+---+------+------+
 |  name|age|gender|weight|

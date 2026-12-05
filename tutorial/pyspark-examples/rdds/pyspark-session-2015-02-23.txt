@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 # cat  data_kv.txt
 1,alex
 2,alex
@@ -78,7 +82,7 @@ lines = sc.textFile(sys.argv[2], 1)
 counts = lines
 words = .map(lambda x: (x, 1)) \
         .reduceByKey(lambda x, y: x + y)
-for (word, count) in counts.collect(): print "%s : %i" % (word, count) 
+for (word, count) in counts.collect(): print("%s : %i" % (word, count)) 
 
 lines.flatMap(lambda x: x.split(' ')) \
  .map(lambda x: (x, 1)) 

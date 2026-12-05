@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 $ cat depts.csv
 d1,marketing
 d2,sales
@@ -114,7 +118,7 @@ DataFrame[dept: string, salary: int]
 |  d3| 55000|
 +----+------+
 
->>> emps2.registerTempTable("employees")
+>>> emps2.createOrReplaceTempView("employees")
 >>> spark.sql("select * from employees where salary > 55000").show()
 +----+----+---+------+
 |name|dept|age|salary|
@@ -361,7 +365,7 @@ DataFrame[dept: string, salary: int]
 |  d3| 55000|
 +----+------+
 
->>> emps2.registerTempTable("employees")
+>>> emps2.createOrReplaceTempView("employees")
 >>> spark.sql("select * from employees where salary > 55000").show()
 +----+----+---+------+
 |name|dept|age|salary|
@@ -742,7 +746,7 @@ only showing top 20 rows
 <bound method DataFrame.printSchema of DataFrame[name: string, dept: string, age: int, salary: int]>
 >>>
 >>>
->>> emps2.registerTempTable("employees")
+>>> emps2.createOrReplaceTempView("employees")
 >>>
 >>> spark.sql("select * from employees").show()
 +----+----+---+------+
@@ -941,7 +945,7 @@ StructType(List(StructField(dept,StringType,true),StructField(deptname,StringTyp
 |mary|  d3| 40| 55000|
 +----+----+---+------+
 
->>> depts.registerTempTable("departments")
+>>> depts.createOrReplaceTempView("departments")
 >>>
 >>> spark.sql("select * from departments").show()
 +----+---------+
@@ -1050,7 +1054,7 @@ root
 >>>
 >>>
 >>>
->>> emps2.registerTempTable("employees")
+>>> emps2.createOrReplaceTempView("employees")
 >>>
 >>>
 >>>
@@ -1188,7 +1192,7 @@ root
 |  d3| business|
 +----+---------+
 
->>> depts.registerTempTable("departments")
+>>> depts.createOrReplaceTempView("departments")
 >>> depts
 DataFrame[dept: string, deptname: string]
 >>>

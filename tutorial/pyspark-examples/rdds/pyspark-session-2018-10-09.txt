@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 mparsian@Mahmouds-MacBook ~/spark-2.3.0 $ ./zbin/zenv_setup.sh
 mparsian@Mahmouds-MacBook ~/spark-2.3.0 $ ./bin/pyspark
 Python 2.7.10 (default, Oct  6 2017, 22:29:07)
@@ -138,7 +142,7 @@ AttributeError: 'SparkContext' object has no attribute 'parallalize'
 >>> incby100 = pairs_rdd.mapValues(lambda x : x+100)
 >>> incby100.collect()
 [('a', 102), ('b', 103), ('a', 103), ('b', 104), ('a', 107), ('b', 110), ('c', 107), ('c', 101)]
->>> incby1000 = pairs_rdd.map(lambda (k,v) : (k, v+1000))
+>>> incby1000 = pairs_rdd.map(lambda kv: (kv[0], kv[1]+1000))
 >>> incby1000.collect()
 [('a', 1002), ('b', 1003), ('a', 1003), ('b', 1004), ('a', 1007), ('b', 1010), ('c', 1007), ('c', 1001)]
 >>>

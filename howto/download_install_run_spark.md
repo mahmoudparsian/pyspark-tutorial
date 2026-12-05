@@ -1,126 +1,114 @@
 # Download, Install, and Run PySpark
 
-# 1. For macbook users: Enable "Remote Login"
+## 1. Requirements
 
+| Software | Version for Spark 4.3.0 | Check with |
+|----------|-------------------------|------------|
+| Java (JDK) | **17, 21, or 25** | `java -version` |
+| Python | **3.11 or later** | `python3 --version` |
 
-      System Preferences --> Sharing --> enable "Remote Login" service
+On macOS, Linux, or Windows (WSL is recommended on Windows).
 
+## 2. Install
 
+### Option A: with `pip` (easiest, for a laptop)
 
-# 2. Make Sure Java 8 is Installed Properly
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install pyspark==4.3.0
+pyspark --version
+```
 
-	java -version
-	java version "1.8.0_72"
-	Java(TM) SE Runtime Environment (build 1.8.0_72-b15)
-	Java HotSpot(TM) 64-Bit Server VM (build 25.72-b15, mixed mode)
+This installs Spark itself and puts `pyspark` and `spark-submit` on your
+`PATH`.
 
+### Option B: download the Spark distribution
 
-# 3. Download 
+Download `spark-4.3.0-bin-hadoop3.tgz` from
+<https://spark.apache.org/downloads.html> and unpack it:
 
-Download the latest binary Spark from the following URL:
+```bash
+cd $HOME
+tar zxf spark-4.3.0-bin-hadoop3.tgz
+export SPARK_HOME=$HOME/spark-4.3.0-bin-hadoop3
+export PATH=$SPARK_HOME/bin:$PATH
+```
 
-	https://www.apache.org/dyn/closer.lua/spark/spark-3.3.0/spark-3.3.0-bin-hadoop3.tgz
+Add the two `export` lines to your `~/.zshrc` or `~/.bashrc` to keep them.
 
+## 3. Run the PySpark shell
 
-# 4. Open the Downloaded File
+```bash
+pyspark
+```
 
-Assuming that I have downloaded my file in 
-`/home/mparsian/spark-3.3.0-bin-hadoop3.tgz`
+```python
+>>> data = ["john", "paul", "george", "ringo"]
+>>> rdd = sc.parallelize(data)
+>>> rdd.collect()
+['john', 'paul', 'george', 'ringo']
+>>> rdd.map(lambda x: x.upper()).collect()
+['JOHN', 'PAUL', 'GEORGE', 'RINGO']
+```
 
+See [Basics of PySpark](README.md) for more.
 
-	cd /home/mparsian
+## 4. Run a PySpark program
 
-	tar zvfx  spark-3.3.0-bin-hadoop3.tgz
-	x spark-3.3.0-bin-hadoop3/
-	x spark-3.3.0-bin-hadoop3/NOTICE
-	x spark-3.3.0-bin-hadoop3/CHANGES.txt
-	...
+```bash
+git clone https://github.com/mahmoudparsian/pyspark-tutorial.git
+cd pyspark-tutorial
+spark-submit tutorial/wordcount/word_count.py data/words.txt
+```
 
+## 5. Use your own Python functions
 
-# 5. Start the Spark Cluster
+Functions defined in your program or shell are shipped to the executors
+automatically:
 
-	cd /home/mparsian/spark-3.3.0-bin-hadoop3/
+```python
+>>> def fun2(s):
+...     return s + " zaza"
+...
+>>> rdd.map(fun2).collect()
+['john zaza', 'paul zaza', 'george zaza', 'ringo zaza']
+```
 
-	./sbin/start-all.sh
-	
-	NOTE: If you are going to run Spark in your pc/macbook/windows, 
-	then you do NOT need to start cluster at all. Invoking
-	./bin/pyspark, your laptop is considered as your cluster 
+Functions in a separate module (`my_module.py`) must be shipped too:
+use `spark-submit --py-files my_module.py ...` or, in code,
+`sc.addPyFile("my_module.py")` before `import my_module`
+(see the [DNA base counting](../tutorial/dna-basecount/README.md) example).
 
+An external program can process RDD elements with `pipe()`; each element
+is written to the program's standard input as one line:
 
-# 6. Check Master and Worker
+```bash
+$ cat hello.py
+#!/usr/bin/env python3
+import sys
+for line in sys.stdin:
+    print("hello " + line.strip())
+$ chmod +x hello.py
+```
 
-Make sure that Master and Worker processes are running:
+```python
+>>> rdd.pipe("./hello.py").collect()
+['hello john', 'hello paul', 'hello george', 'hello ringo']
+```
 
+## 6. (Optional) A standalone cluster
 
-	jps
-	1347 Master
-	1390 Worker
+On a laptop you do not need a cluster: `pyspark` and `spark-submit` use
+local mode (`--master local[*]`). To try Spark's standalone cluster
+manager (Option B only):
 
+```bash
+$SPARK_HOME/sbin/start-master.sh
+$SPARK_HOME/sbin/start-worker.sh spark://$(hostname):7077
+jps                                  # shows Master and Worker
+open http://localhost:8080           # the master's web UI
+pyspark --master spark://$(hostname):7077
+$SPARK_HOME/sbin/stop-all.sh         # when done
+```
 
-# 7. Check The Spark URL
-
-	http://localhost:8080
-
-
-# 8. Define Very Basic Python Program
-
-* Python program: `/home/mparsian/spark-3.3.0-bin-hadoop3/test.py`
-
-		#!/usr/bin/python
-		import sys
-
-		for line in sys.stdin:
-			print "hello " + line
-		
-
-* Python program: `/home/mparsian/spark-3.3.0-bin-hadoop3/test2.py`	
-	
-		#!/usr/bin/python
-		def fun2(str):
-			str2 = str + " zaza"
-			return str2
-
-
-# 9. Start and Run pyspark
-
-		cd /home/mparsian/spark-3.3.0-bin-hadoop3/
-		./bin/pyspark
-				...
-		...
-		Welcome to
-			  ____              __
-			 / __/__  ___ _____/ /__
-			_\ \/ _ \/ _ `/ __/  '_/
-		   /__ / .__/\_,_/_/ /_/\_\   version 3.3.0
-			  /_/
-
-		>>> data = ["john","paul","george","ringo"]
-		>>> data
-		['john', 'paul', 'george', 'ringo']
-
-		>>> rdd = sc.parallelize(data)
-		>>> rdd.collect()
-		['john', 'paul', 'george', 'ringo']
-
-
-		>>> test = "/home/mparsian/spark-3.3.0-bin-hadoop3/test.py"
-		>>> test2 = "/home/mparsian/spark-3.3.0-bin-hadoop3/test2.py"
-		>>> import test
-		>>> import test2
-
-
-		>>> pipeRDD =  rdd.pipe(test)
-		>>> pipeRDD.collect()
-		[u'hello john', u'', u'hello paul', u'', u'hello george', u'', u'hello ringo', u'']
-
-
-		>>> rdd.collect()
-		['john', 'paul', 'george', 'ringo']
-
-
-		>>> rdd2 = rdd.map(lambda x : test2.fun2(x))
-		>>> rdd2.collect()
-		['john zaza', 'paul zaza', 'george zaza', 'ringo zaza']
-		>>>
-
+To quiet Spark's log messages, see [How to Minimize the Verbosity of Spark](minimize_verbosity.md).
