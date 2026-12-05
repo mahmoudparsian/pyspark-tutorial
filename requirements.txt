@@ -1,0 +1,2 @@
+# Software needed to run the programs (also needs Java 17, 21, or 25)
+pyspark==4.3.0

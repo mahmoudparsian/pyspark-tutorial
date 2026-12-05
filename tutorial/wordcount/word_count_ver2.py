@@ -1,42 +1,43 @@
-from __future__ import print_function
+"""
+word_count_ver2.py: word count, step by step: prints every
+intermediate RDD so you can see what each transformation does.
 
+usage: spark-submit word_count_ver2.py <input-path>
+"""
 import sys
 
 from pyspark.sql import SparkSession
-#-----------------------------------
-
 
 if __name__ == "__main__":
 
-    # create an instance of a SparkSession as spark
-    spark = SparkSession\
-        .builder\
-        .appName("wordcount")\
-        .getOrCreate()
+    if len(sys.argv) != 2:
+        print("usage: spark-submit word_count_ver2.py <input-path>", file=sys.stderr)
+        sys.exit(-1)
 
-    # inputPath = "file:///Users/mparsian/spark-2.2.1/zbin/sample.txt"
-    #
     #   sys.argv[0] is the name of the script.
     #   sys.argv[1] is the first parameter
-    inputPath = sys.argv[1] # input file
-    print("inputPath: {}".format(inputPath))
+    input_path = sys.argv[1]
+    print("input_path:", input_path)
 
+    # create an instance of a SparkSession as spark
+    spark = SparkSession.builder.appName("wordcount").getOrCreate()
 
     # create SparkContext as sc
     sc = spark.sparkContext
 
     # create RDD from a text file
-    textfileRDD = sc.textFile(inputPath)
-    print(textfileRDD.collect())
+    textfile_rdd = sc.textFile(input_path)
+    print("textfile_rdd    =", textfile_rdd.collect())
 
-    wordsRDD = textfileRDD.flatMap(lambda line: line.split(" "))
-    print(wordsRDD.collect())
+    words_rdd = textfile_rdd.flatMap(lambda line: line.split(" "))
+    print("words_rdd       =", words_rdd.collect())
 
-    pairsRDD =  wordsRDD.map(lambda word: (word, 1))
-    print(pairsRDD.collect())
+    pairs_rdd = words_rdd.map(lambda word: (word, 1))
+    print("pairs_rdd       =", pairs_rdd.collect())
 
-    frequenciesRDD = pairsRDD.reduceByKey(lambda a, b: a + b)
-    print(frequenciesRDD.collect())
+    frequencies_rdd = pairs_rdd.reduceByKey(lambda a, b: a + b)
+    # reduceByKey() does not guarantee an order: sort for display
+    print("frequencies_rdd =", sorted(frequencies_rdd.collect()))
 
     # done!
     spark.stop()

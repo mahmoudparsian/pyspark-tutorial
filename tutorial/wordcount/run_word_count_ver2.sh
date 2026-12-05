@@ -1,11 +1,17 @@
-# define Spark's installed directory
-export SPARK_HOME="/Users/mparsian/spark-2.2.1"
+#!/bin/bash
+# Run word_count_ver2.py with spark-submit.
+#
+# define Spark's installed directory (or use `pip install pyspark`,
+# which puts spark-submit on your PATH)
+# export SPARK_HOME="$HOME/spark-4.3.0"
+SPARK_SUBMIT="${SPARK_HOME:+$SPARK_HOME/bin/}spark-submit"
 #
 # define your input path
-INPUT_PATH="file:///Users/mparsian/spark-2.2.1/zbin/sample.txt"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+INPUT_PATH="${1:-$HERE/../../data/words.txt}"
 #
 # define your PySpark program
-PROG="/Users/mparsian/zmp/github/pyspark-tutorial/tutorial/wordcount/word_count_ver2.py"
+PROG="$HERE/word_count_ver2.py"
 #
 # submit your spark application
-$SPARK_HOME/bin/spark-submit $PROG $INPUT_PATH
+"$SPARK_SUBMIT" "$PROG" "$INPUT_PATH"
