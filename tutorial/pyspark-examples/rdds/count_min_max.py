@@ -10,8 +10,8 @@ print ("Number of arguments: ", len(sys.argv))
 print ("The arguments are: " , str(sys.argv))
 #
 
-#   DEFINE your input path
-input_path = sys.argv[1]
+#   DEFINE your input path (optional: this example uses a Python list)
+input_path = sys.argv[1] if len(sys.argv) > 1 else None
 print("input_path: ", input_path)
 
 

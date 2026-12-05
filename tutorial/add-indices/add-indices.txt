@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 # ./pyspark
 Welcome to
       ____              __
@@ -21,7 +25,7 @@ SparkContext available as sc, SQLContext available as sqlContext.
 [('g1', 2), ('g2', 4), ('g3', 3), ('g4', 8)]
 
 
->>> rdd2 = rdd.map(lambda (x,y) : (y,x))
+>>> rdd2 = rdd.map(lambda x_y: (x_y[1], x_y[0]))
 >>> rdd2.collect()
 [(2, 'g1'), (4, 'g2'), (3, 'g3'), (8, 'g4')]
 

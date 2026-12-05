@@ -1,3 +1,7 @@
+NOTE: this is an original class session, kept for reference. Code lines that
+cannot run on Python 3 / Spark 4 were updated for Spark 4.3.0; the outputs
+shown are from the original session.
+
 $ cat /Users/mparsian/spark-2.2.1/zbin/foxdata.txt
 red fox jumped high
 fox jumped over high fence
@@ -41,7 +45,7 @@ $ ./bin/pysaprk
 ]
 >>>
 >>>
->>> rdd3 = rdd2.map(lambda (k, v) : (v, k, k))
+>>> rdd3 = rdd2.map(lambda kv: (kv[1], kv[0], kv[0]))
 >>>
 >>> rdd3.collect()
 [
@@ -122,7 +126,7 @@ $ ./bin/pysaprk
  (u'jumped', <pyspark.resultiterable.ResultIterable object at 0x1096df0d0>)
 ]
 >>>
->>> grouped.map(lambda (k,v): (k, list(v))).collect()
+>>> grouped.map(lambda kv: (kv[0], list(kv[1]))).collect()
 [
  (u'high', [1, 1]), 
  (u'over', [1]), 
@@ -133,7 +137,7 @@ $ ./bin/pysaprk
 ]
 >>>
 >>>
->>> freqByList = grouped.map(lambda (k,v): (k, list(v)))
+>>> freqByList = grouped.map(lambda kv: (kv[0], list(kv[1])))
 >>> freqByList.collect()
 [
  (u'high', [1, 1]), 
@@ -231,7 +235,7 @@ $ ./bin/pysaprk
  (u'jumped', <pyspark.resultiterable.ResultIterable object at 0x1096ecf50>)
 ]
 >>>
->>> groupedList = grouped.map(lambda (k,v): (k, list(v)))
+>>> groupedList = grouped.map(lambda kv: (kv[0], list(kv[1])))
 >>> groupedList.collect()
 [
  (u'high', [1, 1]), 
@@ -281,7 +285,7 @@ $ ./bin/pysaprk
 ]
 >>>
 >>>
->>> myrdd = freq22.map(lambda (k,v): (k, (v,v)))
+>>> myrdd = freq22.map(lambda kv: (kv[0], (kv[1], kv[1])))
 >>> myrdd.collect()
 [
  (u'high', (2, 2)), 
@@ -291,7 +295,7 @@ $ ./bin/pysaprk
  (u'fence', (1, 1)), 
  (u'jumped', (3, 3))
 ]
->>> myrdd2 = myrdd.map(lambda (k, (v1,v2)): (k, v1+v2))
+>>> myrdd2 = myrdd.map(lambda kv: (kv[0], kv[1][0]+kv[1][1]))
 >>> myrdd2.collect()
 [
  (u'high', 4), 
@@ -301,7 +305,7 @@ $ ./bin/pysaprk
  (u'fence', 2), 
  (u'jumped', 6)
 ]
->>> myrdd2 = myrdd.map(lambda (k, (v1,v2)): (k, v1+v2+100))
+>>> myrdd2 = myrdd.map(lambda kv: (kv[0], kv[1][0]+kv[1][1]+100))
 >>> myrdd2.collect()
 [
  (u'high', 104), 
@@ -340,7 +344,7 @@ $ ./bin/pysaprk
 >>> z = myfunc(21)
 >>> z
 121
->>> rdd55 = sumitup.map(lambda (k,v): (k, myfunc(v)))
+>>> rdd55 = sumitup.map(lambda kv: (kv[0], myfunc(kv[1])))
 >>> rdd55.collect()
 [
  (u'high', 102), 
